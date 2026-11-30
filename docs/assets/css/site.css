@@ -83,6 +83,9 @@ code { background: rgba(255,255,255,0.08); padding: 0.1em 0.4em; border-radius: 
 .nav { display: flex; gap: 4px; margin-left: auto; align-items: center; }
 .nav a { color: var(--muted); text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; transition: color 0.2s, background 0.2s; }
 .nav a:hover { color: #fff; background: var(--panel); }
+/* sept entrées : sur un écran moyen, liens resserrés plutôt que coupés sur deux lignes */
+.nav a { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1140px) { .nav { gap: 2px; } .nav a { padding: 8px 9px; font-size: 0.9rem; } .lang { margin-left: 4px; } }
 .nav a[aria-current="page"] { color: #fff; background: rgba(123, 77, 255, 0.28); box-shadow: inset 0 0 0 1px rgba(123, 77, 255, 0.55); }
 .lang { margin-left: 8px; display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px; }
 .lang a { padding: 5px 11px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; }
@@ -340,3 +343,19 @@ h1, h2, h3 { text-wrap: balance; }
 .prose strong { color: var(--text); }
 .prose ul { padding-left: 1.2em; display: grid; gap: 10px; }
 .legal a { color: var(--muted); }
+
+/* page « Nouveautés » (journal des changements) */
+.releases { display: grid; gap: 28px; }
+.release { padding: clamp(22px, 4vw, 40px); border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); }
+.release:first-child { border-color: rgba(123, 77, 255, 0.55); box-shadow: 0 0 90px -40px rgba(123, 77, 255, 0.8); }
+.release-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.release-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin: 0; }
+.rel-tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: rgba(255, 207, 90, 0.16); color: var(--warn); }
+.rel-tag.new { background: var(--grad); color: #07061a; }
+.release-meta { color: var(--muted); font-size: 0.92rem; margin: 8px 0 0; }
+.release-body { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+.release-body h3 { font-size: 1.1rem; margin: 1.6em 0 0.7em; }
+.release-body h3:first-child { margin-top: 0; }
+.release-body ul { margin: 0 0 1em; }
+.release-body p { margin: 0 0 1em; }
+.release-body > :last-child { margin-bottom: 0; }

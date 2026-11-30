@@ -16,11 +16,15 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
 (function () {
-  var lang = null;
+  var langs = ["fr", "en"], lang = null;
   try { lang = localStorage.getItem("rw-lang"); } catch (e) {}
-  if (lang !== "fr" && lang !== "en") {
-    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "fr";
-    lang = /^fr/i.test(nav) ? "fr" : "en";
+  if (langs.indexOf(lang) < 0) {
+    lang = "en";
+    var wanted = navigator.languages || [navigator.language || ""];
+    for (var i = 0; i < wanted.length; i++) {
+      var code = String(wanted[i] || "").toLowerCase().split("-")[0];
+      if (langs.indexOf(code) >= 0) { lang = code; break; }
+    }
   }
   location.replace(lang + "/" + location.hash);
 })();

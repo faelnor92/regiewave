@@ -157,8 +157,8 @@
   if (holder && 'fetch' in window) {
     var API = holder.dataset.release;
     var safe = function (u) { return /^https:\/\/github\.com\/faelnor92\/regiewave\//.test(u); };
-    var fmt = function (n) { return (n / 1048576).toFixed(0) + ' Mo'; };
-    var size = function (n) { return holder.lang === 'en' ? (n / 1048576).toFixed(0) + ' MB' : fmt(n); };
+    // unité dans la langue de la page (« Mo », « MB »…), écrite par build.py
+    var size = function (n) { return (n / 1048576).toFixed(0) + ' ' + (holder.dataset.mb || 'MB'); };
     fetch(API, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (rel) {
       $$('[data-release-version]').forEach(function (el) { el.textContent = (rel.name || rel.tag_name); });
       (rel.assets || []).forEach(function (a) {

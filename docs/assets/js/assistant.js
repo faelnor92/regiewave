@@ -1,20 +1,21 @@
 /* RegieWave — assistant du site (la mascotte). Ce n'est PAS une IA : il cherche dans les réponses
-   écrites d'avance (assistant-data.js) et, si besoin, dans le manuel du logiciel (assistant-manuel.js,
-   chargé seulement à ce moment-là). Tout se passe dans le navigateur : aucune question n'est envoyée.
+   écrites d'avance (assistant-data.js, une partie par langue) et, si besoin, dans le manuel du logiciel
+   (assistant-manuel.js, ou assistant-manuel-<langue>.js, chargé seulement à ce moment-là). Tout se passe dans le navigateur : aucune question n'est envoyée.
    Il ne garde, le temps de l'onglet (sessionStorage), que l'état de la visite guidée et le fait
    d'avoir montré sa bulle d'accueil. */
 (function () {
   'use strict';
   var ALL = window.RW_ASSISTANT;
   if (!ALL) return;
-  var L = document.documentElement.lang === 'en' ? 'en' : 'fr';
+  var L = ALL[document.documentElement.lang] ? document.documentElement.lang : (ALL.fr ? 'fr' : Object.keys(ALL)[0]);
   var D = ALL[L], UI = D.ui;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var PAGE = document.body.getAttribute('data-page') || '';
   var IMG = '../assets/img/mascotte-192.png';
-  // Depuis le manuel (dossier manuel/), les pages du site sont dans ../fr/.
-  var PRE = PAGE === 'manual' ? '../fr/' : '';
+  // Depuis le manuel (dossier manuel/ ou manuel-<langue>/), les pages du site sont dans ../<langue>/.
+  var PRE = PAGE === 'manual' ? '../' + L + '/' : '';
+  var M = D.manual; // manuel consulté : dossier, index de recherche, mots vides (écrits par build.py)
   function fixHtml(h) { return PRE ? h.replace(/href="(?!https?:|#|\.\.\/)([^"]+)"/g, 'href="' + PRE + '$1"') : h; }
   function fixHref(h) { return PRE && !/^(https?:|#|\.\.\/)/.test(h) ? PRE + h : h; }
   var store = {
@@ -38,8 +39,7 @@
     return out;
   }
   var MSTOP = {};
-  ('si ainsi aussi alors donc mais car comme tout tous toute toutes chaque autre autres meme fait faire faites cliquez clic choisir choisissez ouvre ouvrez puis ensuite')
-    .split(' ').forEach(function (w) { MSTOP[w] = 1; });
+  M.mstop.split(/\s+/).forEach(function (w) { MSTOP[w] = 1; });
 
   function lev1(a, b) { // distance de Levenshtein <= 1 ?
     if (a === b) return true;
@@ -87,7 +87,7 @@
     if (manualLoading) return manualLoading;
     manualLoading = new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = '../assets/js/assistant-manuel.js';
+      s.src = M.index;
       s.onload = function () {
         manual = window.RW_MANUEL || [];
         mN = Math.max(1, manual.length);
@@ -410,14 +410,14 @@
       return new Promise(function (done) { setTimeout(done, reduced ? 0 : 280); }).then(function () { return ask(q); }).then(function (r) {
         if (r.kind === 'kb') {
           var more = (r.entry.actions || []).slice();
-          (r.found || []).forEach(function (f) { if (!more.some(function (m) { return m.href && m.href.indexOf(f.c.u) >= 0; })) more.push({ label: UI.manualShort + label(f.c), href: '../manuel/' + f.c.u }); });
+          (r.found || []).forEach(function (f) { if (!more.some(function (m) { return m.href && m.href.indexOf(f.c.u) >= 0; })) more.push({ label: UI.manualShort + label(f.c), href: M.dir + f.c.u }); });
           bot(r.entry.a, more);
           renderChips(r.near.length ? nearChips(r.near).slice(0, 3) : UI.suggestions);
         } else if (r.kind === 'manual') {
           var top = r.found[0].c;
           var html = '<b>' + esc(UI.manualFound) + '</b> ' + esc(shortPage(top.p)) + ' → ' + esc(top.t) + '<br>' + esc(top.e);
-          var actions = [{ label: UI.manualRead, href: '../manuel/' + top.u }];
-          r.found.slice(1).forEach(function (f) { actions.push({ label: label(f.c), href: '../manuel/' + f.c.u }); });
+          var actions = [{ label: UI.manualRead, href: M.dir + top.u }];
+          r.found.slice(1).forEach(function (f) { actions.push({ label: label(f.c), href: M.dir + f.c.u }); });
           bot(html, actions);
           renderChips(nearChips(r.near));
         } else {

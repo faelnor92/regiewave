@@ -5,6 +5,10 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var api = window.RW_ASSISTANT_API;
+  // libellés dans la langue de la page (assistant-data.js, écrit par build.py)
+  var ALL = window.RW_ASSISTANT || {};
+  var UI = (ALL[document.documentElement.lang] || ALL.fr || {}).ui || {};
+  var say = function (key, fallback) { return UI[key] || fallback; };
   var input = $('#m-q'), box = $('#m-results');
 
   /* recherche */
@@ -17,7 +21,7 @@
       if (!found.length) {
         var none = document.createElement('div');
         none.className = 'm-none';
-        none.textContent = 'Rien trouvé pour « ' + q + ' ». Essayez d’autres mots, ou demandez à la mascotte.';
+        none.textContent = say('manualNone', 'Rien trouvé pour « {q} ». Essayez d’autres mots, ou demandez à la mascotte.').replace('{q}', q);
         box.appendChild(none); box.hidden = false; return;
       }
       found.forEach(function (f) {
@@ -82,10 +86,10 @@
   /* copier un bloc de code */
   $$('.manual pre').forEach(function (pre) {
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'copy'; b.textContent = 'Copier';
+    b.type = 'button'; b.className = 'copy'; b.textContent = say('copy', 'Copier');
     b.addEventListener('click', function () {
       var text = pre.querySelector('code').textContent;
-      var done = function () { b.textContent = 'Copié'; setTimeout(function () { b.textContent = 'Copier'; }, 1500); };
+      var done = function () { b.textContent = say('copied', 'Copié'); setTimeout(function () { b.textContent = say('copy', 'Copier'); }, 1500); };
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () {});
     });
     pre.appendChild(b);
