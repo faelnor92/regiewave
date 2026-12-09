@@ -44,9 +44,17 @@
 <h1 class="reveal" style="--d:.06s">What changes <span class="grad-text">in each version</span></h1>
 <p class="lead reveal" style="--d:.12s">Latest first. On Windows, RegieWave updates itself (Tools → Updates); on Linux, download the new AppImage.</p></div></section>
 <section class="section" style="padding-top:20px"><div class="narrow"><div class="releases" data-tour="changelog">
-<article class="release reveal" id="v0-1-1" style="--d:0.00s">
-  <div class="release-head"><h2>RegieWave 0.1.1</h2><span class="rel-tag">alpha</span><span class="rel-tag new">Latest version</span></div>
-  <p class="release-meta"><time datetime="2026-11-30">November 30, 2026</time> · <a href="download.html">Download</a></p>
+<article class="release reveal" id="v0-1-2" style="--d:0.00s">
+  <div class="release-head"><h2>RegieWave 0.1.2</h2><span class="rel-tag">alpha</span><span class="rel-tag new">Latest version</span></div>
+  <p class="release-meta"><time datetime="2026-12-09">December 9, 2026</time> · <a href="download.html">Download</a></p>
+  <div class="release-body prose"><p><strong>Projects saved with 0.1.2 no longer open in 0.1.1</strong>: keep a copy of your projects before updating.</p>
+<h3>Shows, projectors and second screens</h3>
+<ul><li>New <strong>📺 Screen</strong> button in the top bar: pick the projector or second screen by its name (“Screen 2 — EPSON (HDMI)”) and the program shows on it in full screen, like the output of a video mixer. The mouse pointer hides by itself.</li><li>The screen output follows the project frame rate (up to 60 frames per second).</li><li><strong>Sound output</strong>: the sound of videos, media and the soundboard also goes to the room speakers or the projector, without the microphones (no feedback); a microphone can be added in the console.</li><li>New guide page (in French), <strong>Spectacle et vidéoprojecteur</strong>: plugging in, sound in the room, the camera on stage, switching from one video to another.</li></ul>
+<h3>Reliability</h3>
+<ul><li>When the graphics card stops responding (for example when it runs out of memory), a banner says so at once: save the project, create a report, then restart RegieWave. Before, the picture stayed frozen without explanation.</li><li>The report shows the state of the graphics card and its memory use, to find the cause.</li><li>WHIP streaming: encryption library updated (security fix).</li><li>Reading JSON files (projects, messages received over the network): library updated, two security fixes.</li></ul></div>
+</article><article class="release reveal" id="v0-1-1" style="--d:0.06s">
+  <div class="release-head"><h2>RegieWave 0.1.1</h2><span class="rel-tag">alpha</span></div>
+  <p class="release-meta"><time datetime="2026-11-30">November 30, 2026</time> · <a href="https://github.com/faelnor92/regiewave/releases/tag/v0.1.1">Files for this version</a></p>
   <div class="release-body prose"><p><strong>Projects saved with 0.1.1 no longer open in 0.1.0</strong>: keep a copy of your projects before updating.</p>
 <h3>Editing</h3>
 <ul><li><strong>Search inside images</strong>: describe a moment (“a sunset”, “two people talking”) and RegieWave finds it in your videos and photos; one click opens it in the source monitor at the right time.</li><li><strong>AI slow motion</strong>: the missing frames of a slow motion are drawn following the movement, without blur or double edges.</li><li><strong>Video noise reduction</strong> using neighbouring frames.</li><li><strong>Subtitles in two languages</strong> at once, and <strong>ASS</strong> files (the style is kept).</li><li>Ready-made <strong>split screen</strong> for shorts: webcam on top, game below.</li><li><strong>Grouped clips</strong>, <strong>sequences in tabs</strong>, <strong>edit history</strong> and a <strong>timeline overview</strong>.</li><li><strong>Export without re-encoding</strong>, and frame-accurate cuts without re-encoding everything.</li><li>Export as an <strong>image sequence</strong> (PNG, JPEG, TIFF, OpenEXR) and <strong>several timelines at once</strong>.</li><li>FCPXML, FCP XML, OpenTimelineIO and EDL exchanges with <strong>speed</strong>, <strong>reverse playback</strong> and <strong>freeze frames</strong>.</li></ul>
@@ -55,7 +63,7 @@
 <h3>Everywhere</h3>
 <ul><li><strong>Accessibility</strong>: everything works with the keyboard (F6 to move between areas, Shift+F10 for the right-click menu, Ctrl+K for every action), high contrast, and screen readers can read the controls of the main window.</li><li>Closing RegieWave during a recording, a stream, an export or a long computation asks first.</li></ul>
 <p>The AI models (enlarge, slow motion, search, fill, one-click selection) are downloaded once, on demand, and their fingerprint is checked. Everything is computed on the computer: your images are never sent.</p></div>
-</article><article class="release reveal" id="v0-1-0" style="--d:0.06s">
+</article><article class="release reveal" id="v0-1-0" style="--d:0.12s">
   <div class="release-head"><h2>RegieWave 0.1.0</h2><span class="rel-tag">alpha</span></div>
   <p class="release-meta"><time datetime="2026-11-24">November 24, 2026</time> · <a href="https://github.com/faelnor92/regiewave/releases/tag/v0.1.0">Files for this version</a></p>
   <div class="release-body prose"><p>First public release: Windows installer and Linux AppImage.</p></div>
